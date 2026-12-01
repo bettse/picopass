@@ -529,6 +529,8 @@ PicopassListenerCommand
             break;
         }
 
+        // An invalid block 6 would start the NR-MAC capture at the next CHECK
+        new_block.valid = true;
         instance->data->card_data[block_num] = new_block;
         if(secured && ((block_num == instance->key_block_num) ||
                        (block_num == PICOPASS_SECURE_EPURSE_BLOCK_INDEX))) {
