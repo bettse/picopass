@@ -161,7 +161,7 @@ PicopassListenerCommand
 
     do {
         uint8_t block_num = bit_buffer_get_byte(buf, 1);
-        if(block_num > PICOPASS_MAX_APP_LIMIT) break;
+        if(block_num >= PICOPASS_MAX_APP_LIMIT) break;
 
         bool secured = (instance->data->card_data[PICOPASS_CONFIG_BLOCK_INDEX].data[7] &
                         PICOPASS_FUSE_CRYPT10) != PICOPASS_FUSE_CRYPT0;
