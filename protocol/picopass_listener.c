@@ -654,6 +654,12 @@ static const PicopassListenerCmd picopass_listener_cmd_handlers[] = {
         .handler = picopass_listener_update_handler,
     },
     {
+        // A non secured page ends the UPDATE with a CRC instead of the signature
+        .start_byte_cmd = RFAL_PICOPASS_CMD_UPDATE,
+        .cmd_len_bits = 8 * 12,
+        .handler = picopass_listener_update_handler,
+    },
+    {
         .start_byte_cmd = RFAL_PICOPASS_CMD_READ4,
         .cmd_len_bits = 8 * 4,
         .handler = picopass_listener_read4_handler,
