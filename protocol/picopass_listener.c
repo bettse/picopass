@@ -453,9 +453,10 @@ PicopassListenerCommand
 
         const uint8_t* rx_data = bit_buffer_get_data(buf);
         uint8_t block_num = rx_data[1];
+        if(block_num >= PICOPASS_MAX_APP_LIMIT) break; // beyond card_data
         if(block_num == PICOPASS_CSN_BLOCK_INDEX) break; // CSN is always read only
-        if(!pers_mode && PICOPASS_LISTENER_HAS_MASK(config_block.data[3], 0x80))
-            break; // Chip is in RO mode, no updated possible (even ePurse)
+        if(!pers_mode && !PICOPASS_LISTENER_HAS_MASK(config_block.data[3], 0x80))
+            break; // RO bit at 0: chip is in RO mode, no update possible (even ePurse)
         if(!pers_mode && ((secured && block_num == PICOPASS_SECURE_AIA_BLOCK_INDEX) ||
                           (!secured && block_num == PICOPASS_NONSECURE_AIA_BLOCK_INDEX)))
             break; // AIA can only be set in personalisation mode
